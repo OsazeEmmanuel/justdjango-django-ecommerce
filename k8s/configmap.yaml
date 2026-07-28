@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+
+metadata:
+  name: ecommerce-config
+  namespace: ecommerce
+
+data:
+  DEBUG: "False"
+
+  DB_NAME: "your-db-name"
+  DB_USER: "your-db-user-name"
+  DB_HOST: "localhost"
+
+  STRIPE_TEST_PUBLIC_KEY: "your-test-public-key"
+  STRIPE_LIVE_PUBLIC_KEY: "your-live-public-key"

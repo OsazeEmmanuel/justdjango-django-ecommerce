@@ -17,9 +17,11 @@ oauthlib==3.3.1
 packaging==26.2
 pep8==1.7.1
 pillow==10.4.0
+psycopg==3.3.4
+psycopg-binary==3.3.4
 psycopg2-binary==2.9.10
 pycodestyle==2.5.0
-pycparser==3.0
+pycparser==2.23
 PyJWT==2.13.0
 python-decouple==3.8
 python3-openid==3.2.0

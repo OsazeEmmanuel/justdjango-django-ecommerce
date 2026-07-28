@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: django-app
+  namespace: ecommerce
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: django-app
+
+  template:
+    metadata:
+      labels:
+        app: django-app
+
+    spec:
+      containers:
+      - name: django-app
+
+        image: osazeemmanuel/django-ecommerce:v3
+        imagePullPolicy: Always
+
+        ports:
+        - containerPort: 8000
+
+        envFrom:
+        - configMapRef:
+            name: ecommerce-config
+
+        - secretRef:
+            name: ecommerce-secret
