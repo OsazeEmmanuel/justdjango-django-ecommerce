@@ -17,7 +17,7 @@ services:
       - "5432"
 
   web:
-    image: osazeemmanuel/django-ecommerce:v5
+    image: osazeemmanuel/django-ecommerce:v6
     container_name: django-app-prod
 
     depends_on:
