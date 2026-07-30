@@ -1,10 +1,13 @@
 #!/bin/sh
 
-echo "Applying database migrations..."
+set -e
+
 python manage.py migrate --noinput
 
-echo "Collecting static files..."
 python manage.py collectstatic --noinput
 
-echo "Starting Django application..."
-exec python manage.py runserver 0.0.0.0:8000
+exec gunicorn \
+    --bind 0.0.0.0:8000 \
+    --workers 3 \
+    --timeout 120 \
+    djecommerce.wsgi:application

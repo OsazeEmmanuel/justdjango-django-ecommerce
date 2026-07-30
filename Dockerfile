@@ -32,6 +32,16 @@ COPY entrypoint.sh /entrypoint.sh
 
 RUN chmod +x /entrypoint.sh
 
+HEALTHCHECK --interval=30s --timeout=10s --start-period=30s \
+CMD curl -f http://localhost:8000 || exit 1
+
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    gcc \
+    libpq-dev \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
 # Expose Django port
 EXPOSE 8000
 
