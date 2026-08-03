@@ -9,16 +9,16 @@ spec:
   ingressClassName: nginx
 
   rules:
-    - host: django.local
+  - host: ecommerce.local
 
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
 
-            backend:
-              service:
-                name: django-service
+        backend:
+          service:
+            name: django-service
 
-                port:
-                  number: 80
+            port:
+              number: 80

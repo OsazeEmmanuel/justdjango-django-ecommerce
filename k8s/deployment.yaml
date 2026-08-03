@@ -21,7 +21,7 @@ spec:
       containers:
       - name: django-app
 
-        image: osazeemmanuel/django-ecommerce:v3
+        image: osazeemmanuel/django-ecommerce:latest
         imagePullPolicy: Always
 
         ports:
@@ -33,3 +33,17 @@ spec:
 
         - secretRef:
             name: ecommerce-secret
+
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 8000
+          initialDelaySeconds: 20
+          periodSeconds: 10
+
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 8000
+          initialDelaySeconds: 40
+          periodSeconds: 20
